@@ -14,13 +14,11 @@
 
     /* HACK */
     #hackScreen{position:relative;background:#000;overflow:hidden}
-    #matrix{position:absolute;top:0;left:0;width:100%;height:100%;color:#00ff88;font-size:14px;line-height:14px;white-space:pre;opacity:.8}
-    .glitch::before{content:'';position:absolute;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05),rgba(255,255,255,.05) 2px,transparent 2px,transparent 4px);pointer-events:none}
+    #matrix{position:absolute;top:0;left:0;width:100%;height:100%;color:#00ff88;font-size:16px;line-height:18px;white-space:pre-wrap;opacity:.9;padding:20px}
+    #hackDone{position:absolute;font-size:32px;color:#ffb6d9;text-shadow:0 0 10px #ffb6d9;}
 
     input{padding:12px;border-radius:12px;border:none;font-size:20px;text-align:center}
-
     .choice{font-size:26px;margin:10px;background:#fff;color:#000;padding:12px 20px;border-radius:16px;cursor:pointer}
-
     .gallery img{width:120px;height:120px;object-fit:cover;margin:8px;border-radius:16px}
 
     .chatBox{width:92%;max-width:420px;height:70vh;background:#111;border-radius:20px;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
@@ -30,7 +28,6 @@
     @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
     .timer{font-size:30px;margin-top:20px}
-
     .gift{font-size:80px;cursor:pointer;animation:float 2s infinite ease-in-out}
     @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
   </style>
@@ -38,10 +35,9 @@
 <body>
 
 <!-- HACK PAGE -->
-<div class="page active glitch" id="hackScreen">
+<div class="page active" id="hackScreen" onclick="skipHack()">
   <div id="matrix"></div>
-  <h2 id="hackDone" style="display:none">ระบบนี้ถูกแฮ็กด้วยเธอแล้ว💗</h2>
-  <button id="enterBtn" style="display:none" onclick="nextPage(1)">เข้าสู่ระบบ</button>
+  <h2 id="hackDone" style="display:none">ระบบนี้ถูกแฮ็กด้วยเธอแล้ว 💗</h2>
 </div>
 
 <!-- PASSWORD -->
@@ -72,7 +68,7 @@
 <!-- DO NOT PRESS -->
 <div class="page" id="page4">
   <h2>ห้ามกดนะ</h2>
-  <button onclick="alert('กดเข้ามาทะมะ อยากเป็นเเฟนหนูไง๊ 💗')">กด</button>
+  <button onclick="alert('กดเข้ามาทำไม อยากเป็นแฟนหนูไง๊ 💗')">กด</button>
   <button onclick="nextPage(5)">ไปต่อๆ</button>
 </div>
 
@@ -84,20 +80,20 @@
 
 <!-- TIMER PAGE -->
 <div class="page" id="page6">
-  <h2>คุยกันมาเเล้วกี่วันน้าา</h2>
+  <h2>คุยกันมาแล้วกี่วันน้าา</h2>
   <div class="timer" id="timer"></div>
   <button onclick="nextPage(7)">ต่อไป</button>
 </div>
 
 <!-- GIFT PAGE -->
 <div class="page" id="page7">
-  <div class="gift" onclick="alert('เปิดของขวัญแล้วนะ 💗\n หัวใจเค้าเองงงงง')">🎁</div>
+  <div class="gift" onclick="alert('เปิดของขวัญแล้วนะ 💗\nหัวใจเค้าเองงง')">🎁</div>
   <button onclick="nextPage(8)">หน้าสุดท้าย</button>
 </div>
 
 <!-- FINAL -->
 <div class="page" id="page8" style="background:#000;color:#ffb6d9">
-  <h1>ปีนี้…เป็นวาเลนไทน์ปีเเรกที่มีคนคุย คุยต่อไปเรื่อยๆเลยได้มั้ยน้าา</h1>
+  <h1>ปีนี้…เป็นวาเลนไทน์ปีแรกที่มีคนคุย คุยต่อไปเรื่อยๆเลยได้มั้ยน้าา</h1>
   <button onclick="alert('จริงป่าว 💗')">ได้สิ</button>
   <button onclick="alert('ก็ต้องได้อยู่แล้ว 😆')">ได้อยู่แล้ว</button>
   <audio autoplay loop>
@@ -106,44 +102,57 @@
 </div>
 
 <script>
-/* MATRIX HACK */
-const matrix = document.getElementById('matrix');
-const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@';
-let lines = '';
-for(let i=0;i<300;i++){
-  let row='';
-  for(let j=0;j<80;j++) row+=chars[Math.floor(Math.random()*chars.length)];
-  lines+=row+'\n';
+/* TYPE HACK TEXT */
+const hackLines=[
+ 'ACCESSING HEART SYSTEM...',
+ 'BYPASSING FIREWALL...',
+ 'INJECTING LOVE SCRIPT...',
+ 'OVERRIDING EMOTIONS...',
+ 'FINALIZING...'
+];
+let hi=0,ci=0;
+function typeHack(){
+ if(hi>=hackLines.length){
+   document.getElementById('hackDone').style.display='block';
+   return;
+ }
+ const line=hackLines[hi];
+ if(ci<line.length){
+   matrix.textContent+=line[ci];
+   ci++;
+   setTimeout(typeHack,40);
+ }else{
+   matrix.textContent+='\n';
+   hi++;ci=0;
+   setTimeout(typeHack,200);
+ }
 }
-matrix.textContent = lines;
+setTimeout(typeHack,500);
 
-setTimeout(()=>{
-  document.getElementById('hackDone').style.display='block';
-  document.getElementById('enterBtn').style.display='block';
-},6000);
+function skipHack(){nextPage(1)}
 
 function nextPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page'+n)?.classList.add('active')}
 function checkPass(){document.getElementById('pass').value==='24062554'?nextPage(2):alert('ผิดอะ งอนแล้ว 😤')}
 function wrong(){alert('งอน 😤')}
 
-/* LONG CHAT */
+/* CHAT */
 const scriptMsgs=[
  ['left','รูปหมายิ้ม'],
  ['right','อะไรร5555 😊'],
- ['left','รูปหมาตา งง'],
+ ['left','รูปหมาตางง'],
  ['right','อะระ'],
  ['right','🤪'],
- ['right','55555ล้อเล่น']
+ ['right','55555 ล้อเล่น']
 ];
-let ci=0;
+let chatI=0;
 function playChat(){
- if(ci>=scriptMsgs.length) return;
+ if(chatI>=scriptMsgs.length) return;
  const d=document.createElement('div');
- d.className='msg '+scriptMsgs[ci][0];
- d.textContent=scriptMsgs[ci][1];
+ d.className='msg '+scriptMsgs[chatI][0];
+ d.textContent=scriptMsgs[chatI][1];
  chat.appendChild(d);
  chat.scrollTop=chat.scrollHeight;
- ci++;
+ chatI++;
  setTimeout(playChat,1500);
 }
 setTimeout(playChat,1000);
